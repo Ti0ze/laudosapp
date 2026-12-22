@@ -1,0 +1,96 @@
+﻿LAUDO - APP DE CELULAR (Afonso Grãos)
+=====================================
+
+O que é
+-------
+O mesmo formulário do index.html, agora também como app no celular (Android e iPhone):
+instala na tela inicial, abre em tela cheia, funciona sem internet depois da primeira
+abertura e gera o mesmo PDF de antes, com os dados embutidos para o programa LaudoExcel (C#).
+O programa em C# NÃO mudou.
+
+Arquivos desta pasta
+--------------------
+index.html                 o formulário (celular e computador)
+manifest.webmanifest       nome e ícone do app
+sw.js                      guarda os arquivos no aparelho (modo sem internet)
+html2pdf.bundle.min.js     biblioteca que cria o PDF (licença nos arquivos .LICENSE.txt)
+icons\                     ícones do app
+Mantenha tudo junto, na mesma pasta.
+
+1) PUBLICAR (uma vez só)
+------------------------
+O app precisa ficar num endereço https. Duas formas gratuitas:
+
+A) Netlify Drop (mais rápido)
+   1. Extraia o ZIP (botão direito > Extrair tudo).
+   2. Abra https://app.netlify.com/drop e arraste a pasta (ou o ZIP) para a área indicada.
+   3. A Netlify mostra o endereço (termina em .netlify.app).
+   4. Sem login, esse endereço fica protegido por uma senha temporária. Entre ou crie uma
+      conta gratuita para "reivindicar" o projeto.
+   5. Contas novas podem criar projetos PRIVADOS (só quem tem login da Netlify abre).
+      Os auditores precisam abrir sem login: no projeto, clique em "Make public" ou vá em
+      Project configuration > General > Visitor access > Project visibility, escolha
+      "public" e salve. Teste abrindo o endereço numa janela anônima.
+   Para atualizar depois: no projeto, em "Production deploys", arraste a pasta de novo.
+
+B) GitHub Pages
+   1. Crie uma conta em github.com e um repositório PÚBLICO (ex.: laudo).
+   2. Em "Add file > Upload files", arraste os arquivos e a pasta icons e confirme
+      ("Commit changes").
+   3. Em Settings > Pages: Source = "Deploy from a branch", Branch = main, pasta = / (root).
+   4. Em 1 a 2 minutos o endereço aparece lá: https://SEU-USUARIO.github.io/laudo/
+
+Qualquer outra hospedagem com https também serve.
+
+2) INSTALAR NO CELULAR
+----------------------
+Abra o endereço uma vez, com internet, e instale:
+- Android (Chrome): menu (3 pontinhos) > "Instalar app" (ou "Adicionar à tela inicial").
+- iPhone / iPad (use o Safari): botão Compartilhar (quadrado com seta)
+  > "Adicionar à Tela de Início".
+Fica um ícone "Laudo" na tela inicial.
+
+3) USAR
+-------
+1. Preencha o laudo. O teclado certo abre sozinho (números em data, NF, peso e percentuais);
+   a tecla "próximo"/Enter pula para o campo seguinte.
+2. Toque em GERAR PDF. Aparece "PDF pronto":
+   - Compartilhar: manda para WhatsApp, e-mail, Drive etc.
+   - Baixar: salva o arquivo no celular (pasta Downloads).
+3. Novo laudo limpa tudo para o próximo. Se o app fechar sem querer, o que foi digitado
+   volta (guardado só neste celular, por até 12 horas).
+4. Leve os PDFs para a pasta do LaudoExcel no computador e rode o programa como antes.
+
+No computador continua igual: abrir o index.html (com esta pasta junto) ou o endereço
+publicado e clicar em BAIXAR PDF.
+
+4) ATUALIZAR O APP
+------------------
+Publique os arquivos de novo (veja 1). Se mudar qualquer arquivo além do index.html,
+aumente o número em sw.js (linha  const VERSAO = 'laudo-v1';  ->  'laudo-v2' etc.).
+No celular a versão nova aparece na segunda vez que o app é aberto.
+
+5) O QUE MUDOU (vale também no computador)
+------------------------------------------
+- Placa: sai em maiúsculas e com hífen sozinho (aez4e49 > AEZ-4E49).
+- Peso: só números, com ponto de milhar sozinho (49540 > 49.540). Vírgula digitada sem
+  querer não vira decimal no programa em C#.
+- Percentuais: o ponto vira vírgula (12.5 > 12,5%).
+- Observações com mais de uma linha agora saem inteiras no PDF (antes ficava só a
+  primeira linha).
+- O PDF gerado no computador é idêntico ao da versão anterior. No celular pode haver
+  diferença mínima de pixel por causa da densidade de tela.
+
+6) PRIVACIDADE
+--------------
+Nenhum laudo é enviado para a internet: o app só baixa a si mesmo. Os dados e o rascunho
+ficam no próprio aparelho. Quem tiver o endereço abre o formulário em branco (com logotipo
+e CNPJ da empresa), então não publique senhas nem dados reais dentro dos arquivos.
+
+7) SE ALGO DER ERRADO
+---------------------
+- "Instalar app" não aparece: confirme que abriu pelo endereço https (não pelo arquivo),
+  use o Chrome (Android) ou o Safari (iPhone) e abra uma vez com internet.
+- Botão Compartilhar não aparece: o navegador não deixa compartilhar arquivo; use Baixar.
+- PDF não gera na primeira abertura sem internet: abra o app uma vez com internet.
+- Dúvida se o app está na versão nova: feche e abra o app duas vezes.
